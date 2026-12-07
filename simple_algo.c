@@ -6,56 +6,69 @@
 /*   By: helmrabe <helmrabe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 19:34:53 by helmrabe          #+#    #+#             */
-/*   Updated: 2026/12/06 22:55:29 by helmrabe         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:08:30 by helmrabe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void sort_simple(t_list *stack_a)
+void sort_simple(t_list **stack_a, t_list *stack_b)
 {
 	t_list *min;
 	t_list *after;
 	int size;
-	int pos;
+	int i;
+	int count_op;
 
-	pos = 0;
-	while (stack_a->next)
+	count_op = 0;
+	while (*stack_a)
 	{
-		min = stack_a;
+		min = *stack_a;
 		after = min->next;
 		size = 1;
+		i = 0;
 		while (after)
 		{
-			if (min->content > after->content)
-				min = after;
-			after = after->next;
 			size++;
+			if (min->content > after->content)
+			{
+				min = after;
+				i = size - 1;
+			}
+			after = after->next;
 		}
-		// if ((min->index != 0) &&  (min->index >= (size / 2)))
-		// {
-		// 	cycles = size - min->index;
-		// 	while (cycles > 0)
-		// 	{
-		// 		rra (&stack_a);
-		// 		cycles--;
-		// 	}
-		// }
-		// else if ((min->index != 0) &&  (min->index < (size / 2)))
-		// {
-		// 	cycles = min->index;
-		// 	while (cycles > 0)
-		// 	{
-		// 		ra (&stack_a);
-		// 		cycles--;
-		// 	}
-		// }
-
-		while (min->index != pos)
-			ra (&stack_a);
-		// printf("%d %d\n", stack_a->content, stack_a->index);
-		pos++;
-		stack_a = stack_a->next;
+		
+		if(i != 0)
+		{
+			if ((i >= (size / 2)))
+			{
+				while (i < size)
+				{
+					rra (stack_a);
+					i++;
+				}
+			}
+			else
+			{
+				while (i != 0)
+				{
+					ra (stack_a);
+					i--;
+				}
+			}
+			count_op++;
+		}
+		pb (stack_a, &stack_b);		
+		count_op++;
+		// printf("%d\t%d\n", stack_b->content, stack_b->index);
 	}
-	// printf("%d %d\n", stack_a->content, stack_a->index);
+	while (stack_b)
+		pa (stack_a, &stack_b);
+	// while ((*stack_a))
+	// {
+	// 	printf("%d %d\n", (*stack_a)->content, (*stack_a)->index);
+	// 	(*stack_a) = (*stack_a)->next;
+	// }
+	
+	// printf("number of operations made :%d\n", count_op);
 }

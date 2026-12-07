@@ -6,7 +6,7 @@
 /*   By: helmrabe <helmrabe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:42:28 by helmrabe          #+#    #+#             */
-/*   Updated: 2026/12/06 22:24:16 by helmrabe         ###   ########.fr       */
+/*   Updated: 2026/12/07 11:34:48 by helmrabe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,6 @@ typedef struct s_list
 	int				content;
 	int				index;
 	struct s_list	*next;
-	struct s_list	*previous;
 }					t_list;
 long				ft_atoi(const char *nptr);
 float				disorder_calc(t_list *a);
@@ -45,6 +44,6 @@ void				rr(t_list **a, t_list **b);
 void				rra(t_list **a);
 void				rrb(t_list **b);
 void				rrr(t_list **a, t_list **b);
-void 				sort_simple(t_list *stack_a);
+void 				sort_simple(t_list **stack_a, t_list *stack_b);
 
 #endif

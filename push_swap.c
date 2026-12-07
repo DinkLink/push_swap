@@ -6,7 +6,7 @@
 /*   By: helmrabe <helmrabe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 20:50:41 by helmrabe          #+#    #+#             */
-/*   Updated: 2026/12/06 22:55:34 by helmrabe         ###   ########.fr       */
+/*   Updated: 2026/12/07 20:43:22 by helmrabe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,18 +77,14 @@ int	main(int argc, char *argv[])
 		return (print_err ());
 	// disorder = disorder_calc(stack);
 
-	sort_simple (stack);
-	// ra(&stack);
-	// ra(&stack);
-	// ra(&stack);
-	// ra(&stack->next);
-
-	while (stack)
-	{
-		// pb(&stack, &stack_b);
-		printf("%d %d\n", stack->content, stack->index);
-		stack = stack->next;
-	}
+	// while (stack)
+	// 	pb (&stack, &stack_b);
+	sort_simple (&stack, stack_b);
+	// while (stack)
+	// {
+	// 	printf("%d\t%d\n", stack->content, stack->index);
+	// 	stack = stack->next;
+	// }
 	// printf ("disord er is: %f", disorder);
 	free_list(head);
 }

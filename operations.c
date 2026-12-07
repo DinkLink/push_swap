@@ -6,7 +6,7 @@
 /*   By: helmrabe <helmrabe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 09:53:28 by helmrabe          #+#    #+#             */
-/*   Updated: 2026/12/06 21:45:35 by helmrabe         ###   ########.fr       */
+/*   Updated: 2026/12/07 20:43:36 by helmrabe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ void	sa(t_list *a)
 	tmp = a->next->content;
 	a->next->content = a->content;
 	a->content = tmp;
+	printf("ra\n");
 }
 
 void	sb(t_list *b)
@@ -52,6 +53,7 @@ void	pa(t_list **a, t_list **b)
 	*b = first_b->next;
 	*a = first_b;
 	first_b->next = first_a;
+	printf("pa\n");
 }
 
 void	pb(t_list **a, t_list **b)
@@ -66,6 +68,7 @@ void	pb(t_list **a, t_list **b)
 	*a = first_a->next;
 	*b = first_a;
 	first_a->next = first_b;
+	printf("pb\n");
 }
 
 void	ra(t_list **a)
@@ -88,6 +91,7 @@ void	ra(t_list **a)
 			// last valid node which the used-to-be-first will come after it
 	last->next = first;    // head becomes last
 	first->index = last->index + 1;
+	printf("ra\n");
 }
 
 void	rb(t_list **b)
@@ -131,6 +135,7 @@ void	rra(t_list **a)
 	last->next = *a;   // used to be last now is head
 	last->index = (*a)->index - 1;
 	*a = last;       // sets the pointer to the new head
+	printf("rra\n");
 }
 
 void	rrb(t_list **b)
