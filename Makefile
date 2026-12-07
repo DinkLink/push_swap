@@ -6,7 +6,10 @@
 #    By: helmrabe <helmrabe@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/04 15:56:52 by helmrabe          #+#    #+#              #
-#    Updated: 2026/12/04 15:56:53 by helmrabe         ###   ########.fr        #
+#    Updated: 2026/12/06 18:35:39 by helmrabe         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
+CC = cc
+
+CFLAG = -Wall -Wextra -Werror

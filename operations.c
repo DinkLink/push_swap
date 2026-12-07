@@ -6,7 +6,7 @@
 /*   By: helmrabe <helmrabe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 09:53:28 by helmrabe          #+#    #+#             */
-/*   Updated: 2026/12/05 18:59:34 by helmrabe         ###   ########.fr       */
+/*   Updated: 2026/12/06 21:45:35 by helmrabe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@ void	sa(t_list *a)
 
 	if (!a || !(a->next))
 		return ;
-
 	tmp = a->next->content;
 	a->next->content = a->content;
 	a->content = tmp;
@@ -30,7 +29,6 @@ void	sb(t_list *b)
 
 	if (!b || !(b->next))
 		return ;
-
 	tmp = b->next->content;
 	b->next->content = b->content;
 	b->content = tmp;
@@ -60,7 +58,8 @@ void	pb(t_list **a, t_list **b)
 {
 	t_list	*first_a;
 	t_list	*first_b;
-	if (!*b)
+
+	if (!*a)
 		return ;
 	first_a = *a;
 	first_b = *b;
@@ -71,60 +70,70 @@ void	pb(t_list **a, t_list **b)
 
 void	ra(t_list **a)
 {
-	t_list *first;
+	t_list	*first;
 	t_list	*last;
 
 	if (!*a)
 		return ;
-	first = *a; // here we have copy of the head
-	*a = first->next; // here we have two same nodes in second place
+	first = *a;         // here we have copy of the head
+	*a = first->next;   // here we have two same nodes in second place
 	first->next = NULL; // because it will be tail
 	last = *a;
-	while (last->next)// ends up to NULL
-		last = last->next; // last valid node which the used-to-be-first will come after it
-	last->next = first; // head becomes last
+	while (last->next)     // ends at NULL
+		{
+			last->index--;
+			last = last->next;
+		}
+	last->index--;
+			// last valid node which the used-to-be-first will come after it
+	last->next = first;    // head becomes last
+	first->index = last->index + 1;
 }
 
 void	rb(t_list **b)
 {
-	t_list *first;
-	t_list *last;
+	t_list	*first;
+	t_list	*last;
 
 	if (!*b)
 		return ;
 	first = *b;
-	last = *b;
 	*b = first->next;
 	first->next = NULL;
+	last = *b;
 	while (last->next)
 		last = last->next;
 	last->next = first;
 }
 
-void rr (t_list **a, t_list **b)
+void	rr(t_list **a, t_list **b)
 {
 	ra(a);
 	rb(b);
 }
 
-void rra (t_list **a)
+void	rra(t_list **a)
 {
 	t_list	*prev;
 	t_list	*last;
 
+	if (!*a || !(*a)->next)
+		return ;
 	prev = NULL;
 	last = *a;
 	while (last->next)
 	{
 		prev = last;
+		last->index++;
 		last = last->next;
 	}
 	prev->next = NULL; // before-last becomes tail
-	last->next = *a; // used to be last now is head
-	*a = last; // sets the pointer to the new head
+	last->next = *a;   // used to be last now is head
+	last->index = (*a)->index - 1;
+	*a = last;       // sets the pointer to the new head
 }
 
-void rrb (t_list **b)
+void	rrb(t_list **b)
 {
 	t_list	*prev;
 	t_list	*last;
@@ -141,8 +150,8 @@ void rrb (t_list **b)
 	*b = last;
 }
 
-void rrr (t_list *a, t_list *b)
+void	rrr(t_list **a, t_list **b)
 {
-	rra (&a);
-	rrb (&b);
+	rra(a);
+	rrb(b);
 }

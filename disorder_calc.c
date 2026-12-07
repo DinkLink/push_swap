@@ -6,7 +6,7 @@
 /*   By: helmrabe <helmrabe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:41:28 by helmrabe          #+#    #+#             */
-/*   Updated: 2026/12/04 19:25:36 by helmrabe         ###   ########.fr       */
+/*   Updated: 2026/12/06 18:52:09 by helmrabe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@ float	disorder_calc(t_list *a)
 	t_list	*current;
 	t_list	*next;
 	float	mistakes;
-	float	total_pairs;
-
+	int	total_pairs;
+	
 	current = a;
 	mistakes = 0;
 	total_pairs = 0;
@@ -34,5 +34,5 @@ float	disorder_calc(t_list *a)
 		}
 		current = current->next;
 	}
-	return (mistakes / total_pairs);
-}
+	return (mistakes / total_pairs); // I found out that the dividend (mistakes) 
+}									//must be type float to get a float result.

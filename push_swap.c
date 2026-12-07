@@ -6,13 +6,13 @@
 /*   By: helmrabe <helmrabe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 20:50:41 by helmrabe          #+#    #+#             */
-/*   Updated: 2026/12/05 11:53:17 by helmrabe         ###   ########.fr       */
+/*   Updated: 2026/12/06 22:55:34 by helmrabe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static t_list	*new_node(int content)
+static t_list	*new_node(int content, int index)
 {
 	t_list	*stack;
 
@@ -20,6 +20,7 @@ static t_list	*new_node(int content)
 	if (!stack)
 		return (NULL);
 	stack->content = content;
+	stack->index = index;
 	stack->next = NULL;
 	return (stack);
 }
@@ -41,7 +42,11 @@ int	main(int argc, char *argv[])
 	t_list	*head;
 	t_list	*tail;
 	t_list	*stack;
+	t_list	*stack_b;
+	int		index;
 	long	num;
+	index = 0;
+	stack_b = NULL;
 	// float disorder;
 	int		i;
 
@@ -54,9 +59,9 @@ int	main(int argc, char *argv[])
 	{
 		num = ft_atoi(argv[i]);
 		if (input_checker(argv[i], num))
-			stack = new_node(num);
+			stack = new_node(num, index);
 		else
-			return (printf("Error\n"));
+			return (print_err ());
 		if (!stack)
 			return (free_list(head), 1);
 		if (!head)
@@ -64,17 +69,26 @@ int	main(int argc, char *argv[])
 		else
 			tail->next = stack;
 		tail = stack;
+		index++;
 		i++;
 	}
 	stack = head;
 	if (!dup_check(stack))
-		return (printf("Error\n"));
+		return (print_err ());
 	// disorder = disorder_calc(stack);
+
+	sort_simple (stack);
+	// ra(&stack);
+	// ra(&stack);
+	// ra(&stack);
+	// ra(&stack->next);
+
 	while (stack)
 	{
-		printf("%d\n", stack->content);
+		// pb(&stack, &stack_b);
+		printf("%d %d\n", stack->content, stack->index);
 		stack = stack->next;
 	}
-	// printf ("disorder is: %f", disorder);
+	// printf ("disord er is: %f", disorder);
 	free_list(head);
 }

@@ -6,7 +6,7 @@
 /*   By: helmrabe <helmrabe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:40:05 by helmrabe          #+#    #+#             */
-/*   Updated: 2026/12/04 16:56:57 by helmrabe         ###   ########.fr       */
+/*   Updated: 2026/12/06 17:31:06 by helmrabe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ static long	char_to_int(const char *c)
 	while (*c >= '0' && *c <= '9')
 	{
 		res = res * 10 + (*c - '0');
+		// maybe I should check here if res wraps into a valid int range ??
 		c++;
 	}
 	return (res);
