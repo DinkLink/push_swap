@@ -6,7 +6,7 @@
 /*   By: helmrabe <helmrabe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:41:28 by helmrabe          #+#    #+#             */
-/*   Updated: 2026/12/06 18:52:09 by helmrabe         ###   ########.fr       */
+/*   Updated: 2026/12/08 18:47:15 by helmrabe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,17 +22,16 @@ float	disorder_calc(t_list *a)
 	current = a;
 	mistakes = 0;
 	total_pairs = 0;
-	while (current)
+	while (current->next)
 	{
 		next = current->next;
-		while (next)
-		{
 			total_pairs++;
 			if (current->content > next->content)
 				mistakes++;
 			next = next->next;
-		}
 		current = current->next;
 	}
+	if (total_pairs == 0)
+		return (0);
 	return (mistakes / total_pairs); // I found out that the dividend (mistakes) 
 }									//must be type float to get a float result.

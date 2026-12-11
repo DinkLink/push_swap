@@ -6,7 +6,7 @@
 /*   By: helmrabe <helmrabe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 20:50:41 by helmrabe          #+#    #+#             */
-/*   Updated: 2026/12/07 20:43:22 by helmrabe         ###   ########.fr       */
+/*   Updated: 2026/12/11 21:11:19 by helmrabe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,10 +45,12 @@ int	main(int argc, char *argv[])
 	t_list	*stack_b;
 	int		index;
 	long	num;
+	// int* counter;
+	int i;
+
 	index = 0;
 	stack_b = NULL;
-	// float disorder;
-	int		i;
+	float disorder;
 
 	if (argc <= 1)
 		return (0);
@@ -75,16 +77,27 @@ int	main(int argc, char *argv[])
 	stack = head;
 	if (!dup_check(stack))
 		return (print_err ());
-	// disorder = disorder_calc(stack);
+	disorder = disorder_calc(stack);
+
+	// counter = sort_simple (&stack, stack_b);
+	
+	// sort_medium(&stack, stack_b, index + 1);
+
+	sort_medium(&stack, stack_b, index + 1);
+	// counter = sort_medium (&stack, stack_b, index);
+	// printf ("disorder is: %f\n", disorder);
+	// index = 0;
+	// while (counter[index])
+	// {
+	// 	printf("sa count : %d", counter[index]);
+	// 	index++;
+	// }
 
 	// while (stack)
-	// 	pb (&stack, &stack_b);
-	sort_simple (&stack, stack_b);
-	// while (stack)
 	// {
-	// 	printf("%d\t%d\n", stack->content, stack->index);
+	// 	printf("%d\n", stack->content);
 	// 	stack = stack->next;
 	// }
-	// printf ("disord er is: %f", disorder);
+
 	free_list(head);
 }

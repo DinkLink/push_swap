@@ -6,7 +6,7 @@
 /*   By: helmrabe <helmrabe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:07:23 by helmrabe          #+#    #+#             */
-/*   Updated: 2026/12/06 17:28:09 by helmrabe         ###   ########.fr       */
+/*   Updated: 2026/12/09 11:33:19 by helmrabe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ static bool	is_in_range(long num)
 
 bool	input_checker(const char *ptr, long num)
 {
-	if (ft_isnumber(ptr))
-		return (is_in_range(num));
+	if (ft_isnumber(ptr) && is_in_range(num))
+		return (true);
 	return (false);
 }

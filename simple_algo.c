@@ -6,7 +6,7 @@
 /*   By: helmrabe <helmrabe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 19:34:53 by helmrabe          #+#    #+#             */
-/*   Updated: 2026/12/07 14:08:30 by helmrabe         ###   ########.fr       */
+/*   Updated: 2026/12/11 20:34:29 by helmrabe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,8 @@ void sort_simple(t_list **stack_a, t_list *stack_b)
 	int size;
 	int i;
 	int count_op;
-
+	// static int count_each[11];
+	
 	count_op = 0;
 	while (*stack_a)
 	{
@@ -46,6 +47,7 @@ void sort_simple(t_list **stack_a, t_list *stack_b)
 				{
 					rra (stack_a);
 					i++;
+					count_op++;
 				}
 			}
 			else
@@ -54,9 +56,9 @@ void sort_simple(t_list **stack_a, t_list *stack_b)
 				{
 					ra (stack_a);
 					i--;
+					count_op++;
 				}
 			}
-			count_op++;
 		}
 		pb (stack_a, &stack_b);		
 		count_op++;
@@ -64,11 +66,18 @@ void sort_simple(t_list **stack_a, t_list *stack_b)
 	}
 	while (stack_b)
 		pa (stack_a, &stack_b);
+
+	// while (stack_b)
+	// {
+	// 	count_each[0] = pa (stack_a, &stack_b);
+	// 	count_op++;
+	// }
+	
 	// while ((*stack_a))
 	// {
 	// 	printf("%d %d\n", (*stack_a)->content, (*stack_a)->index);
 	// 	(*stack_a) = (*stack_a)->next;
 	// }
-	
 	// printf("number of operations made :%d\n", count_op);
+	// return (count_each);
 }

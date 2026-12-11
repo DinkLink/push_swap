@@ -6,45 +6,47 @@
 /*   By: helmrabe <helmrabe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 09:53:28 by helmrabe          #+#    #+#             */
-/*   Updated: 2026/12/07 20:43:36 by helmrabe         ###   ########.fr       */
+/*   Updated: 2026/12/11 21:07:16 by helmrabe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	sa(t_list *a)
+void swap(t_list *node)
 {
 	int	tmp;
 
-	if (!a || !(a->next))
+	if (!node || !(node->next))
 		return ;
-	tmp = a->next->content;
-	a->next->content = a->content;
-	a->content = tmp;
-	printf("ra\n");
+	tmp = node->next->content;
+	node->next->content = node->content;
+	node->content = tmp;
+}
+
+void	sa(t_list *a)
+{
+	swap(a);
+	ft_printf("sa\n");
 }
 
 void	sb(t_list *b)
 {
-	int	tmp;
-
-	if (!b || !(b->next))
-		return ;
-	tmp = b->next->content;
-	b->next->content = b->content;
-	b->content = tmp;
+	swap(b);
+	ft_printf("sb\n");
 }
 
 void	ss(t_list *a, t_list *b)
 {
 	sa(a);
 	sb(b);
+	ft_printf("ss\n");
 }
 
 void	pa(t_list **a, t_list **b)
 {
-	t_list	*first_a;
-	t_list	*first_b;
+	// static int	count_pa;
+	t_list		*first_a;
+	t_list		*first_b;
 
 	if (!*b)
 		return ;
@@ -53,7 +55,9 @@ void	pa(t_list **a, t_list **b)
 	*b = first_b->next;
 	*a = first_b;
 	first_b->next = first_a;
-	printf("pa\n");
+	ft_printf("pa\n");
+	// count_pa++;
+	// return (count_pa);
 }
 
 void	pb(t_list **a, t_list **b)
@@ -68,7 +72,7 @@ void	pb(t_list **a, t_list **b)
 	*a = first_a->next;
 	*b = first_a;
 	first_a->next = first_b;
-	printf("pb\n");
+	ft_printf("pb\n");
 }
 
 void	ra(t_list **a)
@@ -78,20 +82,14 @@ void	ra(t_list **a)
 
 	if (!*a)
 		return ;
-	first = *a;         // here we have copy of the head
-	*a = first->next;   // here we have two same nodes in second place
-	first->next = NULL; // because it will be tail
+	first = *a;
+	*a = first->next;
+	first->next = NULL;
 	last = *a;
-	while (last->next)     // ends at NULL
-		{
-			last->index--;
-			last = last->next;
-		}
-	last->index--;
-			// last valid node which the used-to-be-first will come after it
-	last->next = first;    // head becomes last
-	first->index = last->index + 1;
-	printf("ra\n");
+	while (last->next)
+		last = last->next;
+	last->next = first;
+	ft_printf("ra\n");
 }
 
 void	rb(t_list **b)
@@ -108,12 +106,14 @@ void	rb(t_list **b)
 	while (last->next)
 		last = last->next;
 	last->next = first;
+	ft_printf("rb\n");
 }
 
 void	rr(t_list **a, t_list **b)
 {
 	ra(a);
 	rb(b);
+	ft_printf("rr\n");
 }
 
 void	rra(t_list **a)
@@ -134,8 +134,8 @@ void	rra(t_list **a)
 	prev->next = NULL; // before-last becomes tail
 	last->next = *a;   // used to be last now is head
 	last->index = (*a)->index - 1;
-	*a = last;       // sets the pointer to the new head
-	printf("rra\n");
+	*a = last; // sets the pointer to the new head
+	ft_printf("rra\n");
 }
 
 void	rrb(t_list **b)
@@ -153,10 +153,12 @@ void	rrb(t_list **b)
 	prev->next = NULL;
 	last->next = *b;
 	*b = last;
+	ft_printf("rrb\n");
 }
 
 void	rrr(t_list **a, t_list **b)
 {
 	rra(a);
 	rrb(b);
+	ft_printf("rrr\n");
 }
